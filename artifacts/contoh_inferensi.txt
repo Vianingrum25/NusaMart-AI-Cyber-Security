@@ -1,0 +1,10 @@
+$ POST /predict  values=[13,1,13,13,1.0]
+ label=brute_force  threat_score=1.0
+   fail_ratio     kontribusi=0.7333 nilai=1.0
+   failed_logins  kontribusi=0.3981 nilai=13.0
+   http_requests  kontribusi=0.086 nilai=13.0
+$ POST /predict  values=[14,1,14,13,0.9286]
+ label=benign  threat_score=0.3667
+   unique_ports   kontribusi=0.0 nilai=1.0
+   http_requests  kontribusi=-0.0343 nilai=14.0
+   syn_count      kontribusi=-0.0388 nilai=14.0

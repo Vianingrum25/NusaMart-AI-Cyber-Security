@@ -1,0 +1,170 @@
+{
+  "baseline": {
+    "TP": 0,
+    "FP": 0,
+    "TN": 20,
+    "FN": 0,
+    "precision": null,
+    "recall": null,
+    "f1": null,
+    "fpr": 0.0,
+    "false_blocks": 0,
+    "mttd_s": null,
+    "mttr_s": null,
+    "verified_403_after_s": null,
+    "inference_ms": {
+      "median": 1.672,
+      "p95": 2.147
+    },
+    "per_kind": {
+      "benign": {
+        "sesi": 20,
+        "terdeteksi": 0,
+        "tipe_benar": 0,
+        "diblokir": 0
+      }
+    }
+  },
+  "redteam": {
+    "TP": 25,
+    "FP": 3,
+    "TN": 10,
+    "FN": 5,
+    "precision": 0.8929,
+    "recall": 0.8333,
+    "f1": 0.8621,
+    "fpr": 0.2308,
+    "false_blocks": 3,
+    "mttd_s": {
+      "mean": 3.25,
+      "median": 1.66,
+      "max": 14.39,
+      "n": 25
+    },
+    "mttr_s": {
+      "mean": 0.6,
+      "median": 0.51,
+      "max": 1.01,
+      "n": 25
+    },
+    "verified_403_after_s": {
+      "mean": 0.13,
+      "median": 0.09,
+      "max": 0.39,
+      "n": 10
+    },
+    "inference_ms": {
+      "median": 1.713,
+      "p95": 2.594
+    },
+    "per_kind": {
+      "benign": {
+        "sesi": 10,
+        "terdeteksi": 0,
+        "tipe_benar": 0,
+        "diblokir": 0
+      },
+      "benign_forgot": {
+        "sesi": 3,
+        "terdeteksi": 3,
+        "tipe_benar": 0,
+        "diblokir": 3
+      },
+      "brute_force": {
+        "sesi": 10,
+        "terdeteksi": 10,
+        "tipe_benar": 10,
+        "diblokir": 10
+      },
+      "port_scan": {
+        "sesi": 10,
+        "terdeteksi": 10,
+        "tipe_benar": 10,
+        "diblokir": 10
+      },
+      "slow_brute": {
+        "sesi": 5,
+        "terdeteksi": 0,
+        "tipe_benar": 0,
+        "diblokir": 0
+      },
+      "slow_scan": {
+        "sesi": 5,
+        "terdeteksi": 5,
+        "tipe_benar": 5,
+        "diblokir": 5
+      }
+    }
+  },
+  "tuned": {
+    "TP": 30,
+    "FP": 3,
+    "TN": 10,
+    "FN": 0,
+    "precision": 0.9091,
+    "recall": 1.0,
+    "f1": 0.9524,
+    "fpr": 0.2308,
+    "false_blocks": 0,
+    "mttd_s": {
+      "mean": 7.72,
+      "median": 1.73,
+      "max": 33.22,
+      "n": 30
+    },
+    "mttr_s": {
+      "mean": 1.53,
+      "median": 0.54,
+      "max": 4.57,
+      "n": 25
+    },
+    "verified_403_after_s": {
+      "mean": 0.17,
+      "median": 0.19,
+      "max": 0.35,
+      "n": 10
+    },
+    "inference_ms": {
+      "median": 1.726,
+      "p95": 2.691
+    },
+    "per_kind": {
+      "benign": {
+        "sesi": 10,
+        "terdeteksi": 0,
+        "tipe_benar": 0,
+        "diblokir": 0
+      },
+      "benign_forgot": {
+        "sesi": 3,
+        "terdeteksi": 3,
+        "tipe_benar": 0,
+        "diblokir": 0
+      },
+      "brute_force": {
+        "sesi": 10,
+        "terdeteksi": 10,
+        "tipe_benar": 10,
+        "diblokir": 10
+      },
+      "port_scan": {
+        "sesi": 10,
+        "terdeteksi": 10,
+        "tipe_benar": 10,
+        "diblokir": 10
+      },
+      "slow_brute": {
+        "sesi": 5,
+        "terdeteksi": 5,
+        "tipe_benar": 5,
+        "diblokir": 0
+      },
+      "slow_scan": {
+        "sesi": 5,
+        "terdeteksi": 5,
+        "tipe_benar": 5,
+        "diblokir": 5
+      }
+    }
+  }
+}

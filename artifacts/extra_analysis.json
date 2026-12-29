@@ -1,0 +1,89 @@
+{
+ "models": {
+  "Logistic Regression": [
+   0.989,
+   0.9883,
+   0.9886
+  ],
+  "Decision Tree": [
+   0.9907,
+   0.9903,
+   0.9905
+  ],
+  "Random Forest (30)": [
+   0.9907,
+   0.9903,
+   0.9905
+  ]
+ },
+ "mttd": {
+  "brute_force": {
+   "redteam": [
+    10,
+    2.18,
+    2.24
+   ],
+   "tuned": [
+    10,
+    1.71,
+    2.2
+   ]
+  },
+  "port_scan": {
+   "redteam": [
+    10,
+    1.16,
+    1.34
+   ],
+   "tuned": [
+    10,
+    1.14,
+    1.74
+   ]
+  },
+  "slow_brute": {
+   "redteam": null,
+   "tuned": [
+    5,
+    30.76,
+    33.22
+   ]
+  },
+  "slow_scan": {
+   "redteam": [
+    5,
+    8.84,
+    14.39
+   ],
+   "tuned": [
+    5,
+    9.36,
+    9.84
+   ]
+  }
+ },
+ "confusion": {
+  "labels": [
+   "benign",
+   "brute_force",
+   "port_scan"
+  ],
+  "matrix": [
+   [
+    2977,
+    31,
+    0
+   ],
+   [
+    40,
+    2078,
+    0
+   ],
+   [
+    0,
+    0,
+    2120
+   ]
+  ]
+ }
+}

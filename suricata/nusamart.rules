@@ -1,0 +1,1 @@
+alert tcp any any -> 127.0.0.1 any (msg:"NUSAMART telemetry TCP SYN"; flags:S; sid:9000001; rev:1;)

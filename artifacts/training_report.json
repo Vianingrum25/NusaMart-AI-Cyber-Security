@@ -1,0 +1,27 @@
+{
+  "n_windows": 7246,
+  "per_class": {
+    "benign": 3008,
+    "port_scan": 2120,
+    "brute_force": 2118
+  },
+  "importance": {
+    "syn_count": 0.0645,
+    "unique_ports": 0.2532,
+    "http_requests": 0.2752,
+    "failed_logins": 0.1435,
+    "fail_ratio": 0.2636
+  },
+  "benchmark": [
+    {
+      "trees": 120,
+      "cv_macro_f1": 0.9905,
+      "p50_ms": 5.402
+    },
+    {
+      "trees": 30,
+      "cv_macro_f1": 0.9905,
+      "p50_ms": 1.51
+    }
+  ]
+}

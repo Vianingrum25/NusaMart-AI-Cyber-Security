@@ -1,0 +1,82 @@
+
+[00:00] Sistem Deteksi & Pencegahan Intrusi Berbasis AI: NusaMart
+Selamat datang. Ini demonstrasi Tugas 4 mata kuliah Cyber Security dari kelompok Ayub Pangestu Ari Wibowo, Vianingrum, dan Alfreda.
+Kami membangun prototipe deteksi dan pencegahan intrusi berbasis AI untuk skenario toko daring NusaMart.
+Seluruh pengujian berjalan di lingkungan lab terisolasi. Tampilan dalam video ini diputar ulang dari keluaran program yang benar benar dijalankan, dan narasinya memakai suara sintetis.
+
+[00:40] Arsitektur 5 lapisan
+Sistem terdiri atas lima lapisan.
+Lapisan pertama adalah sensor Suricata yang menangkap paket dan menulis log EVE JSON.
+Lapisan kedua, pipeline Python, mengubah aliran event menjadi lima fitur dalam jendela sepuluh detik.
+Lapisan ketiga adalah layanan FastAPI dengan model Random Forest.
+Lapisan keempat adalah SIEM ringan buatan sendiri dengan pemetaan MITRE ATT&CK.
+Lapisan kelima adalah SOAR berbasis webhook. Kami tidak memakai Wazuh atau Shuffle; keduanya digantikan implementasi ringan ini.
+
+[01:30] L1–L2: dari paket menjadi fitur
+Suricata mencatat setiap permintaan koneksi dan setiap transaksi HTTP.
+Status empat nol satu berarti login gagal.
+Pipeline membaca log ini secara terus menerus, lalu menghitung jumlah koneksi, port unik, permintaan, login gagal, dan rasio kegagalan.
+Kata sandi dan isi permintaan tidak disimpan.
+
+[02:02] L3: pelatihan dan latensi model
+Model dilatih dari 7246 jendela trafik yang ditangkap sensor, pada eksekusi yang terpisah dari pengujian.
+Validasi silang dikelompokkan per sumber, agar jendela dari satu sesi tidak bocor ke data uji.
+Kami mengurangi jumlah pohon dari seratus dua puluh menjadi tiga puluh. Latensi turun, sedangkan skor validasi tetap sama.
+
+[02:36] L3: inferensi dan Explainable AI
+Berikut contoh permintaan ke layanan inferensi.
+Hasilnya berupa label, skor ancaman, dan fitur yang paling berkontribusi.
+Kontribusi dihitung dengan mengganti satu fitur memakai nilai normal, lalu melihat seberapa turun keyakinan model. Analis jadi tahu alasan di balik alert.
+Contoh kedua menunjukkan kelemahan model. Satu login sukses di antara tiga belas kegagalan membuatnya dianggap normal. Celah ini sebagian ditutup oleh aturan korelasi pada tahap tuning.
+
+[03:21] L4: alert JSON terpetakan ke MITRE ATT&CK
+Alert disimpan dalam format JSON.
+Alamat sumber diganti pseudonim untuk mendukung pelindungan data pribadi.
+Brute force dipetakan ke teknik T1110, sedangkan port scan ke T1046.
+
+[03:43] L5: Graduated Response & kontrol risiko
+Respons dibuat bertahap. Skor rendah hanya dicatat, skor menengah dikirim ke analis, dan skor tinggi yang berulang akan diblokir sementara.
+Alamat dalam daftar putih tidak pernah diblokir.
+Analis dapat menyetujui atau membatalkan blokir.
+Ketujuh uji kontrol ini lulus.
+
+[04:11] Tahap 1: Baseline (trafik normal)
+Pengujian dilakukan dalam empat tahap.
+Tahap pertama adalah baseline dengan dua puluh pengguna normal. Tidak ada satu pun alert.
+
+[04:24] Tahap 2: Red Teaming (model ML saja)
+Tahap kedua adalah serangan brute force dan port scan, cepat maupun lambat.
+Serangan cepat dan port scan lambat terdeteksi, tetapi seluruh brute force lambat lolos.
+Selain itu, tiga pengguna sah yang lupa kata sandi ikut terblokir.
+Dua kegagalan ini menjadi dasar tahap tuning.
+
+[04:53] Tahap 3 & 4: Tuning lalu Validation (data baru)
+Pada tahap tuning kami menambahkan korelasi enam puluh detik, serta batas minimal dua belas kegagalan sebelum blokir otomatis.
+Hasilnya divalidasi dengan trafik baru.
+Semua sesi serangan terdeteksi dan tidak ada pengguna sah yang diblokir.
+Namun tiga pengguna lupa kata sandi tetap memunculkan alert, dan brute force lambat hanya dieskalasi ke analis.
+
+[05:27] Dasbor SIEM (akhir Validation)
+Ini dasbor SIEM pada akhir validasi.
+Baris merah menunjukkan blokir otomatis, dan baris kuning menunggu keputusan analis.
+
+[05:40] Metrik klasifikasi
+Sebelum tuning, F1-score sebesar 0,8621.
+Sesudah tuning, precision 0,9091, recall satu, dan F1-score 0,9524.
+False positive rate tetap 0,2308, karena dihitung pada tingkat alert.
+
+[06:09] Kecepatan operasional
+Median waktu deteksi adalah 1,73 detik, dan median waktu respons otomatis 0,54 detik.
+Serangan lambat membutuhkan waktu jauh lebih lama, karena bukti harus terkumpul dahulu.
+Waktu yang dibutuhkan analis untuk mengambil keputusan tidak termasuk dalam pengukuran.
+
+[06:37] Keterbatasan
+Kami mencatat beberapa keterbatasan.
+Trafiknya berupa simulasi dalam jumlah kecil, sehingga hasil ini tidak mewakili lingkungan produksi.
+Blokir baru berlaku di aplikasi web, belum di firewall, sehingga port scan hanya terdeteksi dan tidak dihentikan.
+Antarmuka respons belum memakai autentikasi, dan serangan seperti DDoS atau SQL injection belum diuji.
+
+[07:13] Penutup
+Seluruh kode, konfigurasi, dan log bukti tersedia di repositori, dan dapat dijalankan ulang dengan satu skrip.
+Pengembangan berikutnya adalah integrasi Wazuh dan Shuffle, blokir pada firewall, serta pengujian dengan trafik yang lebih beragam.
+Sekian demonstrasi kami. Terima kasih.

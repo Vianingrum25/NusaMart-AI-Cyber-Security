@@ -1,0 +1,7 @@
+LULUS whitelist -> ignored_whitelist
+LULUS skor rendah -> log_only
+LULUS HITL -> escalate_to_analyst
+LULUS approve -> approved_block
+LULUS rollback -> 1
+LULUS hit pertama skor tinggi -> escalate_to_analyst
+LULUS hit kedua skor tinggi -> auto_block
