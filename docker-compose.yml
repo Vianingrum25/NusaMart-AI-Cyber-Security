@@ -1,0 +1,5 @@
+services:
+  nusamart-lab:
+    build: .
+    cap_add: [NET_RAW, NET_ADMIN]
+    volumes: ["./artifacts:/app/artifacts"]
